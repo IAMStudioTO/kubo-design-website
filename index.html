@@ -102,7 +102,7 @@ function frame(now){
   D1.classList.toggle('kl-on',p>.8);D2.classList.toggle('kl-on',p>.84);LB.classList.toggle('kl-on',p>.5);
   for(var i=STEPS.length-1;i>=0;i--)if(p>=STEPS[i][0]){if(step.textContent!==STEPS[i][1])step.textContent=STEPS[i][1];break;}
   var pc=Math.round(p*100);n.textContent=pc;bar.style.width=pc+'%';
-  if(settled&&shown>=.999&&!done){done=true;finish();return;}
+  if(settled&&shown>=.999&&!done){done=true;try{dispatchEvent(new Event('kubo:settled'));}catch(e){}requestAnimationFrame(function(){requestAnimationFrame(finish);});return;}
   if(el>30000&&!done){done=true;finish();return;}
   requestAnimationFrame(frame);}
 function finish(){n.textContent='100';bar.style.width='100%';step.textContent='Pronto';K.classList.add('kl-full');
@@ -919,7 +919,9 @@ const rnd=rng(20261113);
 /* ================= renderer, sky, light ================= */
 const canvas=$('#scene');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,small?1.6:2));
+const PR_MAX=Math.min(devicePixelRatio||1,small?1.5:1.75);let PR=PR_MAX;renderer.setPixelRatio(PR);
+/* adaptive resolution: keeps the scroll story fluid on slower GPUs */
+const PRG={acc:0,n:0,cool:0};function prGovern(dt){if(PRG.cool>0){PRG.cool-=dt;return;}PRG.acc+=dt;PRG.n++;if(PRG.n<30)return;const a=PRG.acc/PRG.n;PRG.acc=0;PRG.n=0;let np=PR;if(a>.024&&PR>1)np=Math.max(1,PR-.25);else if(a<.0175&&PR<PR_MAX)np=Math.min(PR_MAX,PR+.125);if(np!==PR){PR=np;renderer.setPixelRatio(PR);renderer.setSize(W,H,false);PRG.cool=1;}}
 renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0xd9c9b4,.0075);
@@ -1978,7 +1980,8 @@ function cadSurvey(){if(!SV.items.length)svBuild();const mode=state.biz?2:1,a=cl
     else it.o.geometry.setDrawRange(0,Math.max(2,Math.floor(it.o.userData.N*ease(p))));}
   svPhase(!on?-1:tc<4.6?0:1);}
 function cadPass(){const a=clamp(cur.cad,0,1),b=clamp(cur.blue,0,1);cadDims();cadSurvey();
-  if(performance.now()-CAD.t>2500){cadBuild();CAD.t=performance.now();}
+  if(a>.5&&performance.now()-CAD.t>4000){cadBuild();CAD.t=performance.now();}
+  const shAU=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
   CAD.c1.setHex(0xF4F1E8).lerp(CAD.c2.setHex(0x0D1321),b).convertSRGBToLinear();cadPaper.material.color.copy(CAD.c1);cadPaper.material.opacity=a;
   CAD.c1.setHex(0x1D2D44).lerp(CAD.c2.setHex(0xF0EBD8),b).convertSRGBToLinear();for(const m of [CAD.ink,CAD.soft,CAD.gridM])m.color.copy(CAD.c1);
   CAD.ink.opacity=a*lerp(1,.55,b);CAD.soft.opacity=a*.5;CAD.gridM.opacity=a*lerp(.13,.1,b);
@@ -1986,8 +1989,9 @@ function cadPass(){const a=clamp(cur.cad,0,1),b=clamp(cur.blue,0,1);cadDims();ca
   CAD.plane.constant=lerp(60,1.45,clamp(cur.cut,0,1));renderer.clippingPlanes=[CAD.plane];const fog=scene.fog;scene.fog=null;
   if(cur.xray<.5){const vis=CAD.hide.map(o=>o.visible);CAD.hide.forEach(o=>o.visible=false);scene.overrideMaterial=CAD.depth;renderer.render(scene,camera);scene.overrideMaterial=null;CAD.hide.forEach((o,i)=>o.visible=vis[i]);}
   camera.layers.set(3);renderer.render(scene,camera);camera.layers.set(0);camera.layers.enable(1);
-  renderer.clippingPlanes=[];scene.fog=fog;renderer.autoClear=true;}
+  renderer.clippingPlanes=[];scene.fog=fog;renderer.autoClear=true;renderer.shadowMap.autoUpdate=shAU;}
 markLayers();camera.layers.set(0);camera.layers.enable(1);
+addEventListener('kubo:settled',()=>{try{cadBuild();CAD.t=performance.now();cadPass();camera.layers.set(0);camera.layers.enable(1);}catch(e){}});
 const _acc=new THREE.Color(),_lawn=new THREE.Color();
 function beforeState(on){if(on){_acc.copy(mat.accent.color);mat.accent.color.setHex(0xd6c79a).convertSRGBToLinear();BA.map=mat.floor.map;mat.floor.map=state.biz?oldFloorBiz:oldFloorHome;_lawn.copy(mat.lawn.color);mat.lawn.color.setRGB(.85,.75,.45);}
   else{mat.accent.color.copy(_acc);mat.floor.map=BA.map;mat.lawn.color.copy(_lawn);}}
@@ -2149,7 +2153,7 @@ let bizAmt=0,W=1,H=1,clockT=0;const clock=new THREE.Clock();
 function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);camera.aspect=W/H;measure();onScroll();}
 function tick(){
   requestAnimationFrame(tick);
-  const dt=Math.min(clock.getDelta(),.05),k=1-Math.pow(.004,dt);clockT+=dt;const t=clockT;U.uTime.value=reduce?0:t;
+  const rdt=clock.getDelta(),dt=Math.min(rdt,.05),k=1-Math.pow(.0015,dt);if(!covered&&rdt<.25)prGovern(rdt);clockT+=dt;const t=clockT;U.uTime.value=reduce?0:t;
   for(const key in D){if(Array.isArray(D[key]))for(let i=0;i<3;i++)cur[key][i]=lerp(cur[key][i],T[key][i],k);else cur[key]=lerp(cur[key],T[key],k);}
   bizAmt=lerp(bizAmt,state.biz?1:0,k);
   [inHome,inBiz,outHome,outBiz,...variants,...bizVariants].forEach(g=>{const s=lerp(g.scale.x,g.userData.t?1:.001,k*1.2);g.scale.setScalar(s);g.visible=s>.01;});

@@ -313,7 +313,7 @@ function frame(now){
   D1.classList.toggle('kl-on',p>.8);D2.classList.toggle('kl-on',p>.84);LB.classList.toggle('kl-on',p>.5);
   for(var i=STEPS.length-1;i>=0;i--)if(p>=STEPS[i][0]){if(step.textContent!==STEPS[i][1])step.textContent=STEPS[i][1];break;}
   var pc=Math.round(p*100);n.textContent=pc;bar.style.width=pc+'%';
-  if(settled&&shown>=.999&&!done){done=true;finish();return;}
+  if(settled&&shown>=.999&&!done){done=true;try{dispatchEvent(new Event('kubo:settled'));}catch(e){}requestAnimationFrame(function(){requestAnimationFrame(finish);});return;}
   if(el>30000&&!done){done=true;finish();return;}
   requestAnimationFrame(frame);}
 function finish(){n.textContent='100';bar.style.width='100%';step.textContent='Pronto';K.classList.add('kl-full');
