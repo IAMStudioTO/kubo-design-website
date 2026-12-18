@@ -67,6 +67,121 @@
 </style>
 </head>
 <body data-page="contatti">
+<!-- KUBO loader: la pianta del logo si costruisce mentre il sito si carica -->
+<style id="kl-css">
+html.kl-lock,html.kl-lock body{overflow:hidden!important}
+#kl{position:fixed;inset:0;z-index:2147483000;background:#0D1321;color:#F0EBD8;display:grid;place-items:center;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;transition:clip-path 1s cubic-bezier(.76,0,.24,1),visibility 0s linear 1s;clip-path:inset(0 0 0 0)}
+#kl.kl-out{clip-path:inset(0 0 100% 0);visibility:hidden}
+#kl .kl-grid{position:absolute;inset:-2px;background-image:linear-gradient(rgba(116,140,171,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(116,140,171,.07) 1px,transparent 1px),linear-gradient(rgba(116,140,171,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(116,140,171,.13) 1px,transparent 1px);background-size:16px 16px,16px 16px,80px 80px,80px 80px;background-position:center;opacity:0;transition:opacity 1.2s ease}
+#kl.kl-on .kl-grid{opacity:1}
+#kl .kl-sheet{position:relative;width:min(62vmin,500px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vmin,26px);transition:transform 1s cubic-bezier(.76,0,.24,1),opacity .8s ease}
+#kl.kl-out .kl-sheet{transform:translateY(-6vh) scale(.94);opacity:0}
+#kl svg.kl-plan{width:100%;height:auto;overflow:visible}
+#kl .kl-cl{stroke:#748CAB;stroke-width:.9;stroke-dasharray:6 5 1 5;opacity:.55;vector-effect:non-scaling-stroke}
+#kl .kl-w{fill:none;stroke:#F0EBD8;stroke-width:1.25;vector-effect:non-scaling-stroke;stroke-linecap:square}
+#kl .kl-poche{fill:#F0EBD8;opacity:0;transition:opacity .9s ease}
+#kl .kl-hatch{opacity:0;transition:opacity .9s ease}
+#kl.kl-full .kl-poche{opacity:1}#kl.kl-full .kl-hatch{opacity:.0}
+#kl .kl-dim line,#kl .kl-dim path{stroke:#748CAB;stroke-width:1;vector-effect:non-scaling-stroke;fill:none}
+#kl .kl-dim text{fill:#748CAB;font:500 15px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em}
+#kl .kl-dim{opacity:0;transition:opacity .6s ease}
+#kl .kl-dim.kl-on{opacity:1}
+#kl .kl-lbl text{fill:#748CAB;font:500 11px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em}
+#kl .kl-lbl{opacity:0;transition:opacity .6s ease}#kl .kl-lbl.kl-on{opacity:.8}#kl.kl-full .kl-lbl{opacity:0}
+#kl .kl-cur{fill:none;stroke:#F0EBD8;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.9}
+#kl .kl-block{width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 16px;border-top:1px solid rgba(116,140,171,.45);padding-top:12px}
+#kl .kl-wm{font-weight:600;font-size:clamp(15px,2.4vmin,19px);letter-spacing:.42em;margin-right:-.42em}
+#kl .kl-sub{grid-column:1;font:500 10px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#748CAB}
+#kl .kl-pct{grid-row:1/3;grid-column:2;font:500 clamp(22px,4vmin,34px)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;color:#F0EBD8;text-align:right}
+#kl .kl-pct small{font-size:.45em;color:#748CAB;margin-left:2px}
+#kl .kl-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(116,140,171,.18)}
+#kl .kl-bar i{display:block;height:100%;width:0;background:#748CAB;transition:width .25s linear}
+#kl .kl-corner{position:absolute;font:500 10px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(116,140,171,.75);padding:max(16px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+#kl .kl-c1{top:0;left:0}#kl .kl-c2{top:0;right:0;text-align:right}#kl .kl-c3{bottom:0;left:0}#kl .kl-c4{bottom:0;right:0;text-align:right}
+@media (max-width:560px){#kl .kl-c2,#kl .kl-c4{display:none}}
+@media (prefers-reduced-motion:reduce){#kl,#kl .kl-sheet{transition:opacity .4s ease!important}#kl.kl-out{clip-path:none;opacity:0}}
+</style>
+<div id="kl" role="status" aria-live="polite" aria-label="Caricamento del sito KUBO">
+  <div class="kl-grid"></div>
+  <div class="kl-corner kl-c1">KUBO Design Studio<br>Interior &amp; Garden</div>
+  <div class="kl-corner kl-c2">Tav. 01 · Pianta<br>Scala 1:50</div>
+  <div class="kl-corner kl-c3" id="kl-step">Rilievo in corso</div>
+  <div class="kl-corner kl-c4">Un progetto di<br>KOLRS Studio</div>
+  <div class="kl-sheet">
+    <svg class="kl-plan" viewBox="-70 -70 730 730" aria-hidden="true">
+      <g id="kl-cl"></g>
+      <path class="kl-poche" d="M589.048 588.553H282.024V281.381H589.048V588.553ZM307.024 563.553H564.048V306.381H307.024V563.553ZM448.036 380.941H423.036V488.994H448.036V380.941ZM307.024 588.553H0V281.381H307.024V588.553ZM25 563.553H282.024V306.381H25V563.553ZM207.51 470.175H99.5137V495.175H207.51V470.175ZM207.51 374.759H99.5137V399.759H207.51V374.759ZM294.523 422.467H186.527V447.467H294.523V422.467ZM589.048 307.171H282.024V0H589.048V307.171ZM307.024 282.171H564.048V25H307.024V282.171ZM448.036 12.5H423.036V211.132H448.036V12.5ZM307.024 307.171H0V0H307.024V307.171ZM25 282.171H282.024V25H25V282.171ZM119.25 12.0054H94.25V112.333H119.25V12.0054ZM119.25 193.554H94.25V293.881H119.25V193.554ZM294.788 141.086H194.513V166.086H294.788V141.086Z"/>
+      <g id="kl-w"></g>
+      <g class="kl-dim" id="kl-d1"><line x1="0" y1="-38" x2="589" y2="-38"/><path d="M-6 -32 6 -44M583 -32 595 -44"/><line x1="0" y1="-50" x2="0" y2="-12"/><line x1="589" y1="-50" x2="589" y2="-12"/><text x="294.5" y="-48" text-anchor="middle">5,89 m</text></g>
+      <g class="kl-dim" id="kl-d2"><line x1="627" y1="0" x2="627" y2="588.5"/><path d="M621 6 633 -6M621 594.5 633 582.5"/><line x1="615" y1="0" x2="650" y2="0"/><line x1="615" y1="588.5" x2="650" y2="588.5"/><text x="642" y="294" text-anchor="middle" transform="rotate(90 642 294)">5,89 m</text></g>
+      <g class="kl-lbl" id="kl-l"><text x="153" y="158" text-anchor="middle">01</text><text x="494" y="250" text-anchor="middle">02</text><text x="60" y="440" text-anchor="middle">03</text><text x="494" y="530" text-anchor="middle">04</text></g>
+      <g id="kl-cur" style="opacity:0"><circle class="kl-cur" r="7"/><line class="kl-cur" x1="-16" y1="0" x2="16" y2="0"/><line class="kl-cur" x1="0" y1="-16" x2="0" y2="16"/></g>
+    </svg>
+    <div class="kl-block"><div class="kl-wm">KUBO</div><div class="kl-pct"><span id="kl-n">0</span><small>%</small></div><div class="kl-sub">Interior &amp; Garden Design</div></div>
+  </div>
+  <div class="kl-bar"><i id="kl-bar"></i></div>
+</div>
+<script>
+(function(){
+var root=document.documentElement,K=document.getElementById('kl');if(!K)return;
+root.classList.add('kl-lock');
+var NS='http://www.w3.org/2000/svg',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var first=true;try{first=!sessionStorage.getItem('kubo.kl');sessionStorage.setItem('kubo.kl','1');}catch(e){}
+var MIN=RM?300:(first?3400:1300);
+/* construction lines */
+var cl=document.getElementById('kl-cl'),CL=[[0,-70,0,660],[294.5,-70,294.5,660],[589,-70,589,660],[-70,0,660,0],[-70,294.5,660,294.5],[-70,588.5,660,588.5]];
+var lines=CL.map(function(c,i){var l=document.createElementNS(NS,'line');l.setAttribute('x1',c[0]);l.setAttribute('y1',c[1]);l.setAttribute('x2',c[2]);l.setAttribute('y2',c[3]);l.setAttribute('class','kl-cl');l.setAttribute('pathLength','1');l.style.strokeDasharray='1';l.style.strokeDashoffset='1';cl.appendChild(l);return {el:l,t:i*.012,d:.08};});
+/* walls: each room as outer + inner outline, then the partitions (the letters) */
+var R=[[0,0],[282.024,0],[0,281.381],[282.024,281.381]],W=[];
+R.forEach(function(r,i){W.push({r:[r[0],r[1],307.024,307.171],t:.08+i*.05});W.push({r:[r[0]+25,r[1]+25,257.024,257.171],t:.12+i*.05});});
+[[94.25,12.005,25,100.33],[94.25,193.554,25,100.33],[194.513,141.086,100.275,25],[423.036,12.5,25,198.632],[99.514,470.175,108,25],[99.514,374.759,108,25],[186.527,422.467,108,25],[423.036,380.941,25,108.05]].forEach(function(r,i){W.push({r:r,t:.36+i*.05});});
+var wg=document.getElementById('kl-w');
+W.forEach(function(w){var r=w.r,p=document.createElementNS(NS,'path');p.setAttribute('d','M'+r[0]+' '+r[1]+'h'+r[2]+'v'+r[3]+'h'+(-r[2])+'Z');p.setAttribute('class','kl-w');p.setAttribute('pathLength','1');p.style.strokeDasharray='1';p.style.strokeDashoffset='1';wg.appendChild(p);w.el=p;w.d=.14;w.len=2*(r[2]+r[3]);w.x=r[0];w.y=r[1];w.w=r[2];w.h=r[3];});
+var cur=document.getElementById('kl-cur'),n=document.getElementById('kl-n'),bar=document.getElementById('kl-bar'),step=document.getElementById('kl-step');
+var D1=document.getElementById('kl-d1'),D2=document.getElementById('kl-d2'),LB=document.getElementById('kl-l');
+var STEPS=[[0,'Rilievo in corso'],[.1,'Tracciamento dei muri'],[.36,'Distribuzione degli spazi'],[.78,'Quote e verifiche'],[.97,'Pronto']];
+/* real loading progress: page resources, images, fonts and the 3D models fetched by the home */
+var pend=0,tot=0,fin=0,loaded=document.readyState==='complete',last=performance.now();
+var of=window.fetch;if(of){window.fetch=function(){pend++;tot++;last=performance.now();var end0=false,end=function(){if(!end0){end0=true;pend--;fin++;last=performance.now();}};
+  return of.apply(this,arguments).then(function(r){['json','text','arrayBuffer','blob'].forEach(function(k){var f=r[k]&&r[k].bind(r);if(f)r[k]=function(){return f().finally(end);};});setTimeout(end,30000);return r;},function(e){end();throw e;});};}
+addEventListener('load',function(){loaded=true;last=performance.now();});
+var fontsOk=false;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fontsOk=true;});else fontsOk=true;
+function imgFrac(){var im=document.images,a=0,b=0;for(var i=0;i<im.length;i++){if(im[i].loading==='lazy')continue;b++;if(im[i].complete)a++;}return b?a/b:1;}
+/* settle: no pending requests and smooth frames for a moment (the 3D scene has finished building) */
+var smooth=0,lf=performance.now();
+var real=0,shown=0,t0=performance.now(),done=false;
+function measure(now){
+  var dt=now-lf;lf=now;smooth=dt<70?smooth+1:0;
+  var f=.12+(document.readyState!=='loading'?.1:0)+(fontsOk?.06:0)+imgFrac()*.22+(tot?fin/tot:loaded?1:0)*.3+(loaded?.1:0);
+  var settled=loaded&&pend===0&&now-last>500&&smooth>12;
+  if(settled)f=1;else f=Math.min(f,.96);
+  if(f>real)real=f;return settled;}
+function setDraw(el,a,b,p){var k=Math.max(0,Math.min(1,(p-a)/b));el.style.strokeDashoffset=String(1-k);return k;}
+var curOn=null;
+function frame(now){
+  var settled=measure(now),el=now-t0;
+  var cap=Math.min(1,el/MIN),target=Math.min(real,cap);
+  shown+=(target-shown)*(RM?1:.085);if(target-shown<.002)shown=target;
+  var p=shown;
+  lines.forEach(function(l){setDraw(l.el,l.t,l.d,p);});
+  var act=null;W.forEach(function(w){var k=setDraw(w.el,w.t,w.d,p);if(k>0&&k<1)act={w:w,k:k};});
+  if(act){var w=act.w,s=act.k*w.len,x=w.x,y=w.y;if(s<=w.w)x+=s;else if(s<=w.w+w.h){x+=w.w;y+=s-w.w;}else if(s<=2*w.w+w.h){x+=w.w-(s-w.w-w.h);y+=w.h;}else{y+=w.h-(s-2*w.w-w.h);}
+    cur.setAttribute('transform','translate('+x+' '+y+')');cur.style.opacity='1';}else cur.style.opacity='0';
+  D1.classList.toggle('kl-on',p>.8);D2.classList.toggle('kl-on',p>.84);LB.classList.toggle('kl-on',p>.5);
+  for(var i=STEPS.length-1;i>=0;i--)if(p>=STEPS[i][0]){if(step.textContent!==STEPS[i][1])step.textContent=STEPS[i][1];break;}
+  var pc=Math.round(p*100);n.textContent=pc;bar.style.width=pc+'%';
+  if(settled&&shown>=.999&&!done){done=true;finish();return;}
+  if(el>30000&&!done){done=true;finish();return;}
+  requestAnimationFrame(frame);}
+function finish(){n.textContent='100';bar.style.width='100%';step.textContent='Pronto';K.classList.add('kl-full');
+  setTimeout(function(){K.classList.add('kl-out');root.classList.remove('kl-lock');try{dispatchEvent(new Event('kubo:ready'));}catch(e){}
+    setTimeout(function(){K.remove();var c=document.getElementById('kl-css');if(c)c.remove();},1200);},RM?100:first?900:450);}
+requestAnimationFrame(function(){K.classList.add('kl-on');requestAnimationFrame(frame);});
+})();
+</script>
+<!-- /KUBO loader -->
+
+
 <main>
   <section class="hero gut" style="padding-bottom:clamp(24px,3vw,40px)">
     <div class="in wrap">
