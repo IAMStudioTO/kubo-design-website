@@ -1,0 +1,54 @@
+/* KUBO — shared behaviour for the inner pages: header + mobile menu, Privati/Business mode, reveal, before/after sliders. */
+(function(){
+  const MARK='<svg class="mark" width="32" height="32" viewBox="0 0 590 589" aria-hidden="true"><path fill="currentColor" d="M589.048 588.553H282.024V281.381H589.048V588.553ZM307.024 563.553H564.048V306.381H307.024V563.553ZM448.036 380.941H423.036V488.994H448.036V380.941ZM307.024 588.553H0V281.381H307.024V588.553ZM25 563.553H282.024V306.381H25V563.553ZM207.51 470.175H99.5137V495.175H207.51V470.175ZM207.51 374.759H99.5137V399.759H207.51V374.759ZM294.523 422.467H186.527V447.467H294.523V422.467ZM589.048 307.171H282.024V0H589.048V307.171ZM307.024 282.171H564.048V25H307.024V282.171ZM448.036 12.5H423.036V211.132H448.036V12.5ZM307.024 307.171H0V0H307.024V307.171ZM25 282.171H282.024V25H25V282.171ZM119.25 12.0054H94.25V112.333H119.25V12.0054ZM119.25 193.554H94.25V293.881H119.25V193.554ZM294.788 141.086H194.513V166.086H294.788V141.086Z"/></svg>';
+  const LINKS=[['studio.html','Lo studio'],['servizi.html','Servizi'],['metodo.html','Il metodo'],['progetti.html','Progetti'],['contatti.html','Contatti']];
+  const here=(document.body.dataset.page||'');
+  const nav=LINKS.map(([h,t])=>`<a href="${h}"${h.startsWith(here)&&here?' aria-current="page"':''}>${t}</a>`).join('');
+  const bar=document.createElement('header');bar.className='bar gut';
+  bar.innerHTML=`<div class="in wrap"><a class="brand" href="./" aria-label="KUBO, vai alla home">${MARK}<span class="word"><b>KUBO</b><small>Interior &amp; Garden Design</small></span></a>
+    <nav class="nav" aria-label="Principale">${nav}</nav><a class="cta" href="contatti.html">Prenota la call</a>
+    <button class="menubtn" aria-label="Apri il menu" aria-expanded="false"><i></i></button></div>`;
+  document.body.prepend(bar);
+  const sheet=document.createElement('div');sheet.className='sheet gut';sheet.hidden=true;sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Menu');
+  sheet.innerHTML=`<div class="top"><a class="brand" href="./">${MARK}<span class="word"><b>KUBO</b><small>Interior &amp; Garden Design</small></span></a><button class="close" aria-label="Chiudi il menu">×</button></div>
+    <nav><a href="./">Home</a>${nav}</nav><a class="btn solid" href="contatti.html">Prenota la call →</a>`;
+  document.body.append(sheet);
+  const mb=bar.querySelector('.menubtn');
+  mb.addEventListener('click',()=>{sheet.hidden=false;mb.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';sheet.querySelector('.close').focus();});
+  const shut=()=>{sheet.hidden=true;mb.setAttribute('aria-expanded','false');document.body.style.overflow='';};
+  sheet.querySelector('.close').addEventListener('click',shut);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)shut();});
+
+  /* footer */
+  const ft=document.createElement('footer');ft.className='foot gut';
+  ft.innerHTML=`<div class="wrap"><div class="cols">
+    <div><a class="brand" href="./">${MARK}<span class="word"><b>KUBO</b><small>Interior &amp; Garden Design</small></span></a><p style="margin-top:16px;max-width:34ch">Interni e giardino, un solo progetto. Per case, uffici, negozi e hospitality.</p></div>
+    <div><h4>Studio</h4><ul><li><a href="studio.html">Lo studio</a></li><li><a href="metodo.html">Il metodo</a></li><li><a href="progetti.html">Progetti</a></li></ul></div>
+    <div><h4>Servizi</h4><ul><li><a href="servizi.html#interni">Interior design</a></li><li><a href="servizi.html#giardino">Giardini e terrazzi</a></li><li><a href="servizi.html#business">Per aziende</a></li><li><a href="servizi.html#online">Progetto online</a></li></ul></div>
+    <div><h4>Contatti</h4><ul><li><a href="#" data-mail="Richiesta dal sito KUBO">Scrivici ↗</a></li><li>In tutta Italia · sopralluogo e online</li><li><a href="https://www.instagram.com/kubo.designstudio" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.linkedin.com/company/kubo-design-studio" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="contatti.html">Prenota la call</a></li></ul></div>
+  </div><div class="legal"><span>© 2026 KUBO DESIGN | KOLRS Studio. Tutti i diritti riservati.</span><span><a href="https://kolrs.studio" target="_blank" rel="noopener">KUBO è un progetto di KOLRS Studio ↗</a></span><span>Privacy · Cookie</span></div></div>`;
+  if(!document.body.dataset.nofoot)document.body.append(ft);
+
+  /* Privati / Business mode, remembered per viewer */
+  let mode='casa';try{const m=localStorage.getItem('kubo.mode');if(m==='biz'||m==='casa')mode=m;}catch(e){}
+  if(location.hash==='#business')mode='biz';if(location.hash==='#privati')mode='casa';
+  const setMode=m=>{mode=m;document.documentElement.dataset.mode=m;try{localStorage.setItem('kubo.mode',m);}catch(e){}
+    document.querySelectorAll('.seg [data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+    document.dispatchEvent(new CustomEvent('kubo:mode',{detail:m}));};
+  document.addEventListener('click',e=>{const b=e.target.closest('.seg [data-mode]');if(b)setMode(b.dataset.mode);});
+  setMode(mode);
+  window.KUBO={get mode(){return mode},setMode};
+
+  /* reveal on scroll */
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+  /* before / after */
+  document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input');if(!r)return;const set=()=>b.style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set();});
+})();
+
+/* contatto via mail: indirizzo non esposto nella pagina */
+(function(){var u=[104,101,108,108,111],d=[107,111,108,114,115,46,115,116,117,100,105,111];
+function addr(){return String.fromCharCode.apply(null,u)+String.fromCharCode(64)+String.fromCharCode.apply(null,d);}
+window.kuboMail=function(subj,body){var q='?subject='+encodeURIComponent(subj||'Richiesta dal sito KUBO')+(body?'&body='+encodeURIComponent(body):'');location.href='mai'+'lto:'+addr()+q;};
+document.addEventListener('click',function(e){var a=e.target.closest('[data-mail]');if(!a)return;e.preventDefault();kuboMail(a.dataset.mail||'');});})();

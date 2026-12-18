@@ -1,0 +1,22 @@
+/* KUBO \u00b7 elenco progetti condiviso: pagina Progetti + "Progetti in evidenza" in home */
+window.KUBO_P=[
+ {id:'giardino',m:'casa',z:'esterni',img:'pr/giardino-con-piscina',t:'Giardino con piscina',s:'Privati',a:'Esterni',
+  was:'Prato spelacchiato, nessuna ombra, un giardino guardato solo dalla finestra.',did:'Zone d\u2019uso, pergola, piscina, piante adatte al clima e luce per la sera.',srv:'Giardini, terrazzi e piscine'},
+ {id:'open',m:'biz',z:'interni',img:'pr/open-space',t:'Open space',s:'Business',a:'Interni',
+  was:'Box in tessuto, monitor a tubo, controsoffitto e neon.',did:'Postazioni flessibili, zone di concentrazione, materiali naturali e acustica controllata.',srv:'Uffici e sedi'},
+ {id:'living',m:'casa',z:'interni',img:'pr/soggiorno-sul-giardino',t:'Soggiorno sul giardino',s:'Privati',a:'Interni',
+  was:'Soggiorno buio, arredi pesanti e tende che chiudevano la vista sul giardino.',did:'Vetrate libere, pavimento continuo, arredi bassi e luce su pi\u00f9 livelli.',srv:'Interior design \u00b7 Luce'},
+ {id:'corte',m:'biz',z:'esterni',img:'pr/corte-aziendale',t:'Corte aziendale',s:'Business',a:'Esterni',
+  was:'Asfalto, bidoni e un\u2019area che nessuno usava.',did:'Tavolo condiviso, alberi, vasca d\u2019acqua e sedute per pause ed eventi.',srv:'Corti, rooftop e spazi esterni'},
+ {id:'cucina',m:'casa',z:'interni',img:'pr/cucina-e-pranzo',t:'Cucina e pranzo',s:'Privati',a:'Interni',
+  was:'Cucina in laminato chiusa, tavolo in un angolo senza luce.',did:'Isola, tavolo al centro e una sola palette di materiali dalla cucina al pranzo.',srv:'Interior design \u00b7 Materiali'},
+ {id:'reception',m:'biz',z:'interni',img:'pr/reception',t:'Reception',s:'Business',a:'Interni',
+  was:'Bancone in laminato, sedie di plastica in fila, scatoloni a vista.',did:'Bancone scultoreo, sedute morbide, luce calda e identit\u00e0 di marca.',srv:'Negozi e showroom'},
+ {id:'camera',m:'casa',z:'interni',img:'pr/camera-padronale',t:'Camera padronale',s:'Privati',a:'Interni',
+  was:'Armadi a muro ingombranti, letto contro la finestra, una sola luce a soffitto.',did:'Testata su misura, armadio integrato, luce d\u2019atmosfera e tessili naturali.',srv:'Interior design \u00b7 Luce'},
+ {id:'riunioni',m:'biz',z:'interni',img:'pr/sala-riunioni',t:'Sala riunioni',s:'Business',a:'Interni',
+  was:'Tavolo impiallacciato, lavagna luminosa, sedie spaiate.',did:'Tavolo su misura, luce regolabile, schermo integrato e verde in vaso.',srv:'Uffici e sedi'},
+ {id:'bagno',m:'casa',z:'interni',img:'pr/bagno-padronale',t:'Bagno padronale',s:'Privati',a:'Interni',
+  was:'Piastrelle rosa fino a due metri, vasca con tenda, sanitari color avorio.',did:'Doccia a filo pavimento, doppio lavabo sospeso, materiali caldi e luce filtrata.',srv:'Materiali e palette'},
+ {id:'bagnob',m:'biz',z:'interni',img:'pr/bagno-in-ufficio',t:'Bagno in ufficio',s:'Business',a:'Interni',
+  was:'Piastrelle bianche, box in laminato grigio, neon e salviette di carta.',did:'Cabine a tutta altezza, lavabo continuo, specchio retroilluminato.',srv:'Bagni e spazi di servizio'}];

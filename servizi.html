@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="it" data-mode="casa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>KUBO Servizi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="kubo.css">
+<style>
+body{background:var(--paper)}
+.lt{background:var(--paper);color:var(--ink)}
+.serif-r{font-family:var(--sans);font-style:normal;font-weight:300;letter-spacing:-.035em}
+.serif-r em{font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:-.02em}
+.small{font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.acc{color:var(--steel)}
+
+/* hero */
+.sh{padding-top:clamp(64px,10vw,140px);padding-bottom:clamp(40px,6vw,72px)}
+.sh h1{font-size:clamp(52px,8.4vw,120px);line-height:.98;max-width:12ch}
+.sh .lede{color:var(--navy);margin-top:clamp(22px,3vw,34px);max-width:52ch;font-size:clamp(16px,1.4vw,18px)}
+.sh .tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.lt .seg{border-color:var(--lineInk);background:rgba(240,235,216,.6)}
+.lt .seg button{color:var(--steel)}
+.lt .seg button[aria-pressed="true"]{background:var(--ink);color:var(--sand)}
+
+/* sticky split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:start}
+.split>*{min-width:0}
+.stick{position:sticky;top:calc(var(--hh,63px) + 24px);height:calc(100svh - var(--hh,63px) - 48px);min-height:420px;overflow:hidden;background:#1D2D44}
+.stick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 100% 0 0);will-change:clip-path}
+.stick img:first-child{clip-path:none}
+.stick .cap{position:absolute;left:24px;right:24px;bottom:22px;color:var(--sand);display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(240,235,216,.5);font-weight:600;text-shadow:0 1px 10px rgba(13,19,33,.5)}
+.stick .cap::before{content:"";position:absolute;left:0;right:0;top:-12px;border-top:1px solid rgba(240,235,216,.5)}
+.stick .cap i{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--sand)}
+.stick .tint{position:absolute;inset:auto 0 0 0;height:35%;background:linear-gradient(0deg,rgba(13,19,33,.55),rgba(13,19,33,0));pointer-events:none}
+.idx{position:sticky;top:var(--hh,63px);z-index:2;background:var(--paper);display:flex;flex-wrap:wrap;gap:6px 22px;padding:18px 0 16px clamp(24px,4vw,56px);border-bottom:1px solid var(--lineInk)}
+.idx a{text-decoration:none;color:rgba(13,19,33,.45);transition:color .3s}
+.idx a.on{color:var(--steel)}
+.svc{min-height:calc(100svh - var(--hh,63px));display:grid;align-content:center;gap:22px;padding:clamp(48px,6vw,80px) 0 clamp(48px,6vw,80px) clamp(24px,4vw,56px);border-bottom:1px solid var(--lineInk);scroll-margin-top:calc(var(--hh,63px) + 50px)}
+.svc .no{font-weight:600}
+.svc h2{font-size:clamp(46px,6vw,92px);line-height:.98}
+.svc h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.svc h2 .w span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.15,1)}
+.svc.in h2 .w span{transform:none}
+.svc .d{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:30ch;color:var(--ink)}
+.svc .get{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:560px;font-size:14px;color:var(--navy)}
+.svc .get h4{margin-bottom:6px;color:var(--steel);font-weight:500}
+.svc .get ul{margin:0;padding-left:16px;display:grid;gap:4px}
+.svc .when{font-size:14px;color:var(--steel);max-width:52ch}
+.svc .when b{color:var(--ink);font-weight:600}
+.svc .mob{display:none}
+@media (max-width:860px){.split{grid-template-columns:1fr}.stick{display:none}.idx{padding-left:0;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.svc{padding-left:0;min-height:0}.svc .mob{display:block;aspect-ratio:4/3;object-fit:cover;width:100%}.svc .get{grid-template-columns:1fr}}
+
+/* sector rows */
+.rows2{border-top:1px solid var(--lineInk)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,72px);padding:clamp(30px,4vw,52px) 0 clamp(44px,6vw,80px);border-bottom:1px solid var(--lineInk);scroll-margin-top:90px}
+.r2>*{min-width:0}
+.r2 h3{font-size:clamp(28px,3vw,42px);line-height:1.08}
+.r2 p{color:var(--ink);font-size:15.5px;max-width:56ch}
+.r2 small{display:block;margin-top:12px;font-size:13px;color:var(--steel)}
+@media (max-width:760px){.r2{grid-template-columns:1fr;gap:14px}}
+.cta-b{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:var(--sand);text-decoration:none;padding:14px 22px;font-size:15px;margin-top:clamp(40px,5vw,64px)}
+.cta-b:hover{background:var(--ink)}
+
+/* packages, light */
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:1px solid var(--lineInk);border-left:1px solid var(--lineInk)}
+.pkc{padding:24px;display:grid;gap:14px;align-content:start;border-right:1px solid var(--lineInk);border-bottom:1px solid var(--lineInk)}
+.pkc.hot{background:var(--ink);color:var(--sand)}
+.pkc .top{display:flex;justify-content:space-between;gap:8px;color:var(--steel)}
+.pkc.hot .top{color:var(--mist)}
+.pkc .name{font-size:28px;line-height:1.1}
+.pkc .price{font-size:30px;font-weight:300}
+.pkc ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.pkc a{justify-self:start;margin-top:6px;font-size:14px;text-underline-offset:4px}
+
+/* closing dark band with assembling title */
+.end{background:#1D2D44;color:var(--sand);padding-block:clamp(72px,10vw,140px) 0;overflow:hidden}
+.end .g{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,72px);align-items:end}
+.end .g>*{min-width:0}
+.end h2{font-size:clamp(46px,6.6vw,100px);line-height:.98;margin-top:16px}
+.end h2 .ch{display:inline-block;opacity:0;transform:translate(var(--dx),var(--dy));transition:opacity .7s ease,transform .9s cubic-bezier(.2,.75,.15,1);transition-delay:var(--dl)}
+.end.in h2 .ch{opacity:1;transform:none}
+.end .frame{aspect-ratio:4/3;border-radius:0}
+.end .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid rgba(240,235,216,.18);margin-top:clamp(48px,6vw,80px);padding-top:28px}
+.end .links h4{color:var(--mist);margin-bottom:12px;font-weight:500}
+.end .links a{display:block;text-decoration:none;padding:4px 0;font-size:15px}
+.end .links a:hover{text-decoration:underline;text-underline-offset:4px}
+.end .links p{font-size:18px;line-height:1.45;color:rgba(240,235,216,.85);max-width:28ch}
+.end .word{font-family:var(--serif);font-weight:400;font-size:clamp(90px,21vw,300px);line-height:.85;letter-spacing:-.04em;margin-top:clamp(36px,5vw,64px);white-space:nowrap}
+.end .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(240,235,216,.18);margin-top:18px;padding-block:16px 26px;color:rgba(240,235,216,.7)}
+@media (max-width:760px){.end .g,.end .links{grid-template-columns:1fr}}
+
+/* ---- bolder, still quiet ---- */
+.sh h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.sh h1 .w>span{display:inline-block;transform:translateY(108%);animation:up 1.1s cubic-bezier(.2,.75,.15,1) forwards;animation-delay:calc(var(--i)*70ms + 150ms)}
+@keyframes up{to{transform:none}}
+.sh .lede,.sh .tools{opacity:0;animation:fade .9s .8s forwards}
+@keyframes fade{to{opacity:1}}
+.reel{overflow:hidden;margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--lineInk);border-bottom:1px solid var(--lineInk);padding-block:14px}
+.reel .tr{display:flex;gap:14px;width:max-content;animation:reel 60s linear infinite}
+.reel:hover .tr{animation-play-state:paused}
+.reel a{flex:none;width:clamp(200px,22vw,300px);display:grid;gap:8px;text-decoration:none;color:var(--ink)}
+.reel a .im{aspect-ratio:4/3;overflow:hidden}
+.reel a img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.75,.15,1),filter .6s;filter:saturate(.75)}
+.reel a:hover img{transform:scale(1.06);filter:saturate(1)}
+.reel a span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between}
+.reel a span i{font-style:normal;transition:transform .4s}.reel a:hover span i{transform:translateX(4px)}
+@keyframes reel{to{transform:translateX(-50%)}}
+.stick img{transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.75,.15,1)}
+.stick img.cur{transform:scale(1)}
+.stick .bign{position:absolute;right:18px;top:10px;font-size:clamp(110px,14vw,220px);font-weight:700;letter-spacing:-.06em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(240,235,216,.85);mix-blend-mode:normal;pointer-events:none}
+.stick .bign span{display:block;transition:transform .8s cubic-bezier(.2,.75,.15,1),opacity .5s}
+.idx a{position:relative;padding-bottom:6px}
+.idx a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--steel);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.75,.15,1)}
+.idx a.on::after,.idx a:hover::after{transform:scaleX(1)}
+.idx a:hover{color:var(--ink)}
+.svc .get li{opacity:0;transform:translateX(-10px);transition:opacity .6s,transform .6s cubic-bezier(.2,.75,.15,1)}
+.svc.in .get li{opacity:1;transform:none}
+.svc .go{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:6px;justify-self:start}
+.svc .go b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--sand);font-weight:400;transition:transform .5s cubic-bezier(.2,.75,.15,1)}
+.svc .go:hover b{transform:translateX(6px) rotate(-45deg)}
+.r2{position:relative;border-bottom:0;cursor:default}
+.r2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--lineInk);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.75,.15,1)}
+.r2.in::after{transform:scaleX(1)}
+.r2 h3{transition:transform .6s cubic-bezier(.2,.75,.15,1),color .4s}
+.r2:hover h3{transform:translateX(14px);color:var(--steel)}
+.r2 h3 .ar{display:inline-block;opacity:0;transform:translateX(-12px);transition:opacity .4s,transform .5s;margin-left:10px}
+.r2:hover h3 .ar{opacity:1;transform:none}
+.rows2{border-top:1px solid var(--lineInk);position:relative}
+.peek{position:fixed;left:0;top:0;width:280px;aspect-ratio:4/3;pointer-events:none;z-index:15;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .35s,transform .45s cubic-bezier(.2,.75,.15,1)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (hover:none),(max-width:860px){.peek{display:none}}
+.pkc{transition:background .5s,color .5s,transform .5s cubic-bezier(.2,.75,.15,1)}
+.pkc:not(.hot):hover{background:var(--navy);color:var(--sand)}
+.pkc:not(.hot):hover .top{color:var(--mist)}
+.pkc .price{font-weight:300;letter-spacing:-.03em;font-size:clamp(30px,3vw,40px)}
+.cta-b{transition:background .4s,transform .3s cubic-bezier(.2,.75,.15,1);will-change:transform}
+.cta-b span{transition:transform .4s}.cta-b:hover span{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){.sh h1 .w>span,.sh .lede,.sh .tools{animation:none;transform:none;opacity:1}.reel .tr{animation:none}}
+@media (prefers-reduced-motion:reduce){.svc h2 .w span,.end h2 .ch{transform:none!important;opacity:1!important;transition:none}}
+</style>
+</head>
+<body data-page="servizi" data-nofoot="1">
+<main>
+  <section class="lt gut sh">
+    <div class="wrap">
+      <div class="small acc">Servizi</div>
+      <h1 class="serif-r split-w" style="margin-top:18px" data-only="casa">Dal primo schizzo al giorno in cui <em>ci vivi.</em></h1>
+      <h1 class="serif-r split-w" style="margin-top:18px" data-only="biz">Dal brief al giorno <em>dell’apertura.</em></h1>
+      <p class="lede" data-only="casa">Sei modi di lavorare con noi, ognuno con un perimetro chiaro e un risultato che ti porti a casa, anche se ti fermi a metà.</p>
+      <p class="lede" data-only="biz">Sei modi di lavorare con noi, ognuno con un perimetro chiaro e un consegnabile che la vostra impresa può usare dal giorno dopo.</p>
+      <div class="tools"><div class="seg" role="group" aria-label="Tipo di cliente"><button data-mode="casa">Privati</button><button data-mode="biz">Business</button></div><a class="small acc" href="#pacchetti" style="text-decoration:none">Prezzi e pacchetti ↓</a></div>
+    </div>
+    <div class="reel" aria-label="I servizi in breve"><div class="tr" id="reel"></div></div>
+  </section>
+
+  <section class="lt gut" id="business">
+    <div class="wrap split">
+      <div class="stick" id="stick" aria-hidden="true"></div>
+      <div><nav class="idx small" id="idx" aria-label="Servizi"></nav><div id="svcs"></div></div>
+    </div>
+  </section>
+
+  <section class="lt gut" style="padding-block:clamp(72px,10vw,130px)">
+    <div class="wrap">
+      <div class="small acc">Per chi lavoriamo</div>
+      <h2 class="serif-r" style="font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:16px 0 clamp(32px,4vw,56px);max-width:16ch" data-only="casa">Ogni casa ha <em>un’altra domanda.</em></h2>
+      <h2 class="serif-r" style="font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:16px 0 clamp(32px,4vw,56px);max-width:16ch" data-only="biz">Ogni attività ha <em>un altro ritmo.</em></h2>
+      <div class="rows2" id="rows2"></div><div class="peek" id="peek" aria-hidden="true"><img alt="" id="peekImg"></div>
+      <a class="cta-b" href="contatti.html">Raccontaci il tuo spazio <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="lt gut" id="pacchetti" style="padding-bottom:clamp(72px,10vw,130px)">
+    <div class="wrap">
+      <div class="small acc">Pacchetti</div>
+      <h2 class="serif-r" style="font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:16px 0 10px">Prezzi fissi <em>per partire.</em></h2>
+      <p style="color:var(--steel);margin-bottom:clamp(28px,4vw,44px)">Il costo della consulenza si scala dal progetto completo. Prezzi di esempio del concept.</p>
+      <div class="pk" id="pk"></div>
+    </div>
+  </section>
+
+  <section class="end gut" id="end">
+    <div class="wrap">
+      <div class="g">
+        <div><div class="small" style="color:var(--mist)">Interni e giardino / un solo progetto</div><h2 class="serif-r" id="endT">Il prossimo capitolo comincia da te.</h2></div>
+        <div class="frame"><img src="img/st/04-pergola-la-sera.jpg" alt="Giardino illuminato la sera" loading="lazy" data-only="casa"><img src="img/sv/10-corti-e-rooftop.jpg" alt="Rooftop aziendale" loading="lazy" data-only="biz"></div>
+      </div>
+      <div class="links">
+        <div><h4 class="small">Esplora</h4><a href="progetti.html">Progetti ↗</a><a href="metodo.html">Il metodo ↗</a><a href="studio.html">Lo studio ↗</a></div>
+        <div><h4 class="small">Inizia</h4><a href="contatti.html">Prenota la call ↗</a><p style="margin-top:8px">Parti da cosa non funziona, dai vincoli e da come vuoi vivere.</p></div>
+        <div><h4 class="small">Contatti</h4><a href="#" data-mail="Richiesta dal sito KUBO">Scrivici ↗</a><a href="https://www.instagram.com/kubo.designstudio" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.linkedin.com/company/kubo-design-studio" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+      <div class="word" aria-hidden="true">KUBO.</div>
+      <div class="base small"><span>Interior / Garden / Business</span><span>© 2026 KUBO DESIGN | KOLRS Studio. Tutti i diritti riservati. · <a href="https://kolrs.studio" target="_blank" rel="noopener">KUBO è un progetto di KOLRS Studio ↗</a> · Privacy · Cookie</span></div>
+    </div>
+  </section>
+</main>
+<script>
+const S={
+ casa:[
+  {id:'interni',t:'Interior design',img:'sv/01-interior-design',d:'Stanze pensate su come vivi davvero, non su un catalogo.',
+   r:['Pianta arredata con 2–3 alternative','Render di ogni ambiente','Disegni per le imprese','Lista arredi con prezzi'],n:['Planimetria o misure','Foto delle stanze','Budget indicativo'],
+   w:'hai appena comprato casa, la famiglia è cambiata o la casa non ti somiglia più.'},
+  {id:'giardino',t:'Giardini e terrazzi',img:'sv/02-giardini-e-terrazzi',d:'L’esterno come una stanza in più, adatto al clima e al tempo che vuoi dedicargli.',
+   r:['Pianta con zone e percorsi','Piano delle piante','Render dell’esterno','Arredo e luci outdoor'],n:['Foto e misure','Esposizione al sole','Budget indicativo'],
+   w:'hai un giardino che guardi solo dalla finestra, o un terrazzo che non usi.'},
+  {id:'render',t:'Prima e dopo in 3D',img:'sv/03-prima-e-dopo-in-3d',d:'Il modello della tua casa, com’è oggi e come sarà, prima di spendere un euro.',
+   r:['Modello 3D in videochiamata','Confronti prima/dopo','Revisioni incluse','Immagini per i preventivi'],n:['Pianta o rilievo','Le scelte da confrontare'],
+   w:'sei indeciso tra più soluzioni o devi convincere qualcuno in famiglia.'},
+  {id:'luce',t:'Luce, dentro e fuori',img:'sv/04-luce-dentro-e-fuori',d:'Luce generale, funzionale e d’atmosfera, disegnata insieme agli arredi.',
+   r:['Schema punti luce e prese','Scelta corpi illuminanti','Render serale','Scenari esterni'],n:['Pianta con arredi','Come usi gli spazi la sera'],
+   w:'stai rifacendo l’impianto o la casa di sera è piatta e fredda.'},
+  {id:'materiali',t:'Materiali e palette',img:'sv/05-materiali-e-palette',d:'Superfici che stanno bene insieme, dal pavimento del soggiorno a quello del terrazzo.',
+   r:['Moodboard','Abaco con codici e quantità','Campionatura','Fornitori consigliati'],n:['Foto degli spazi','Cosa vuoi tenere'],
+   w:'devi scegliere le finiture e non sai da dove iniziare.'},
+  {id:'cantiere',t:'Chiavi in mano',img:'sv/06-chiavi-in-mano',d:'Un solo referente che coordina imprese e fornitori fino alla consegna.',
+   r:['Capitolato e preventivi comparabili','Calendario condiviso','Direzione artistica','Verifica finale'],n:['Progetto approvato','Le tue date'],
+   w:'non hai tempo di coordinare imprese o vivi lontano dalla casa.'}],
+ biz:[
+  {id:'uffici',t:'Uffici e sedi',img:'sv/07-uffici-e-sedi',d:'Un ufficio dove le persone vogliono tornare, anche col lavoro ibrido.',
+   r:['Analisi flussi e postazioni','Layout con alternative','Render e prima/dopo','Capitolato'],n:['Planimetria','Persone e turni','Tempi e budget'],
+   w:'state crescendo, cambiando modo di lavorare o fate fatica a trattenere le persone.'},
+  {id:'retail',t:'Negozi e showroom',img:'sv/08-negozi-e-showroom',d:'Uno spazio che vende con voi e racconta il marchio prima delle parole.',
+   r:['Percorso cliente','Concept di identità','Render e vetrine','Esecutivi di allestimento'],n:['Planimetria','Brand book','Data di apertura'],
+   w:'aprite un punto vendita o il negozio non racconta più chi siete.'},
+  {id:'hospitality',t:'Ristoranti e hotel',img:'sv/09-ristoranti-e-hotel',d:'L’esperienza dell’ospite dentro e fuori, dalla sala al dehors.',
+   r:['Layout sala e dehors','Materiali e luce','Render giorno/sera','Coordinamento allestimento'],n:['Planimetria','Coperti o camere','Stagionalità'],
+   w:'state aprendo, rinnovando o volete usare davvero lo spazio esterno.'},
+  {id:'esterni',t:'Corti e rooftop',img:'sv/10-corti-e-rooftop',d:'L’esterno diventa sala riunioni, zona pausa e luogo per eventi.',
+   r:['Zone d’uso','Piante a bassa manutenzione','Arredi e ombreggianti','Luce serale'],n:['Foto e misure','Uso previsto','Vincoli'],
+   w:'avete un esterno che nessuno usa.'},
+  {id:'servizi-bagni',t:'Bagni e servizi',img:'sv/11-bagni-e-servizi',d:'Gli spazi più usati raccontano quanto tenete alle persone.',
+   r:['Layout e accessibilità','Materiali resistenti','Render e capitolato'],n:['Planimetria','Numero utenti'],
+   w:'i servizi sono datati o non bastano più.'},
+  {id:'audit',t:'Audit dello spazio',img:'sv/12-audit-dello-spazio',d:'Mezza giornata in sede e un report con priorità e costi stimati.',
+   r:['Sopralluogo','Report con priorità','Stima dei costi','Call di restituzione'],n:['Accesso agli spazi','Un referente interno'],
+   w:'state valutando un restyling e volete decidere con dei numeri.'}]};
+const R2={casa:[
+  ['Case e appartamenti','Ripensiamo percorsi, contenitori e relazioni tra le stanze su come vive davvero la famiglia, dalla cucina alla camera dei ragazzi.','Ricevi: pianta arredata, render, materiali e lista acquisti.'],
+  ['Ville con giardino','Casa ed esterno progettati come un unico luogo: soggiorno e terrazzo continui, piscina, pergola e verde che regge le stagioni.','Ricevi: un solo progetto, un solo capitolato, un solo referente.'],
+  ['Terrazzi e attici','Pochi metri all’aperto trasformati in una stanza in più: ombra, piante in vaso, luce, privacy dai vicini.','Ricevi: pianta, piano delle piante, arredi e luci.'],
+  ['Progetto online','Ovunque tu sia: foto e misure, videochiamata con pianta e modello 3D, tutto il progetto in digitale.','Ricevi: lo stesso progetto completo, senza sopralluogo se non serve.']],
+ biz:[
+  ['Uffici e studi professionali','Equilibrio tra concentrazione, scambio e flessibilità: postazioni, sale, acustica e servizi provati nel modello prima di scegliere.','Ricevi: layout, strategia arredi e capitolato.'],
+  ['Negozi e showroom','Il percorso del cliente dall’ingresso alla cassa, con esposizione, luce e identità di marca.','Ricevi: pianta distributiva, render ed esecutivi di allestimento.'],
+  ['Ristoranti, bar e hotel','Dall’arrivo al congedo: sala, dehors, camere e spazi comuni con materiali che reggono l’uso.','Ricevi: layout, concept materiali e luce, render giorno e sera.'],
+  ['Progetto online','Sedi lontane o più punti vendita: lavoriamo a distanza e veniamo in sopralluogo solo quando serve.','Ricevi: progetto completo e coordinamento da remoto.']]};
+const R2IMG={casa:['sv/01-interior-design','st/02-giardino-con-piscina','sv/13-terrazzi-e-attici','sv/14-progetto-online-privati'],biz:['sv/07-uffici-e-sedi','sv/08-negozi-e-showroom','sv/09-ristoranti-e-hotel','sv/15-progetto-online-business']};
+const PK={casa:[
+  {m:'Online · 60 min',n:'Consulenza <em>flash</em>',p:'€ 149',li:['Videocall con Andrea','Colori, layout, luce','Lista di azioni da fare subito'],c:'Prenota'},
+  {m:'2–3 settimane',n:'Una <em>stanza</em>',p:'€ 490',li:['Layout e 2 proposte di stile','Moodboard + render 3D','Lista acquisti con link'],c:'Acquista',hot:1},
+  {m:'2–4 settimane',n:'Terrazzo <em>o giardino</em>',p:'da € 390',li:['Rilievo da foto e misure','Planting plan stagionale','Arredo outdoor e luci'],c:'Acquista'},
+  {m:'4–8 settimane',n:'Casa <em>intera</em>',p:'da € 1.490',li:['Fino a 100 m², dentro e fuori','Render di ogni ambiente','Fornitura e montaggio opzionali'],c:'Richiedi'}],
+ biz:[
+  {m:'In loco · mezza giornata',n:'Audit <em>dello spazio</em>',p:'€ 390',li:['Flussi, luce, esposizione','Report con priorità e costi','Ideale prima di un restyling'],c:'Prenota'},
+  {m:'3–5 settimane',n:'Concept <em>di spazio</em>',p:'da € 2.900',li:['Fino a 120 m²','Identità dello spazio + render','Capitolato per l’impresa'],c:'Richiedi',hot:1},
+  {m:'Su progetto',n:'Chiavi <em>in mano</em>',p:'Su misura',li:['Progetto esecutivo completo','Gestione fornitori e cantiere','Consegna pronta all’apertura'],c:'Parliamone'}]};
+</script>
+<script src="kubo.js"></script>
+<script>
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.style.setProperty('--hh',(document.querySelector('.bar')||{offsetHeight:63}).offsetHeight+'px');
+const words=t=>t.split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join(' ');
+let io;
+function render(){const m=KUBO.mode,L=S[m],n=L.length,pad=i=>String(i+1).padStart(2,'0');
+  $('#stick').innerHTML=L.map(s=>`<img src="img/${s.img}.jpg" alt="">`).join('')+`<div class="tint"></div><div class="bign" id="bign"><span>01</span></div><div class="cap small"><span>KUBO / Cosa facciamo</span><span id="capT">${L[0].t}</span><i id="capP"></i></div>`;
+  $('#idx').innerHTML=L.map((s,i)=>`<a href="#${s.id}" data-i="${i}">${pad(i)} / ${s.t}</a>`).join('');
+  $('#svcs').innerHTML=L.map((s,i)=>`<article class="svc" id="${s.id}"><img class="mob" src="img/${s.img}.jpg" alt="${s.t}, render di progetto" loading="lazy">
+    <span class="no small acc">${pad(i)} / ${pad(n-1)}</span><h2 class="serif-r">${words(s.t)}</h2><p class="d">${s.d}</p>
+    <div class="get small"><div><h4>Cosa ricevi</h4><ul style="text-transform:none;letter-spacing:0;font-size:14px">${s.r.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Cosa ci serve</h4><ul style="text-transform:none;letter-spacing:0;font-size:14px">${s.n.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+    <p class="when"><b>Ha senso se</b> ${s.w}</p><a class="go" href="contatti.html">Parliamone <b aria-hidden="true">→</b></a></article>`).join('');
+  $('#reel').innerHTML=(L.concat(L)).map((s,i)=>`<a href="#${s.id}"${i>=n?' aria-hidden="true" tabindex="-1"':''}><div class="im"><img src="img/${s.img}.jpg" alt="" loading="lazy"></div><span>${pad(i%n)} · ${s.t}<i>→</i></span></a>`).join('');
+  document.querySelectorAll('.svc .get li').forEach((li,k)=>li.style.transitionDelay=((k%4)*80+200)+'ms');
+  $('#rows2').innerHTML=R2[m].map((r,i)=>`<div class="r2" data-img="${R2IMG[m][i]}"${r[0]==='Progetto online'?' id="online"':''}><h3 class="serif-r">${pad(i)} / ${r[0]}<span class="ar">→</span></h3><div><p>${r[1]}</p><small>${r[2]}</small></div></div>`).join('');
+  $('#pk').innerHTML=PK[m].map(k=>`<div class="pkc${k.hot?' hot':''}"><div class="top small"><span>${k.m}</span>${k.hot?'<span>Il più scelto</span>':''}</div><div class="name serif-r">${k.n}</div><div class="price">${k.p}</div><ul>${k.li.map(x=>`<li>${x}</li>`).join('')}</ul><a href="contatti.html">${k.c} →</a></div>`).join('');
+  if(io)io.disconnect();io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.25}):null;
+  document.querySelectorAll('.svc,.r2').forEach(el=>io?io.observe(el):el.classList.add('in'));onScroll();}
+/* scroll: wipe the sticky image from one service to the next, update caption, index and progress line */
+function onScroll(){const secs=[...document.querySelectorAll('.svc')],imgs=[...document.querySelectorAll('#stick img')],vh=innerHeight;if(!secs.length)return;let act=0;
+  secs.forEach((s,i)=>{const r=s.getBoundingClientRect(),k=Math.min(1,Math.max(0,(vh*.95-r.top)/(vh*.7)));if(i&&imgs[i])imgs[i].style.clipPath=`inset(0 ${(100-k*100).toFixed(2)}% 0 0)`;if(k>.5)act=i;});
+  const cap=$('#capT');if(cap)cap.textContent=S[KUBO.mode][act].t;
+  imgs.forEach((im,i)=>im.classList.toggle('cur',i===act));const bn=$('#bign');if(bn&&bn.dataset.a!==String(act)){bn.dataset.a=act;bn.innerHTML=`<span style="transform:translateY(30%);opacity:0">${String(act+1).padStart(2,'0')}</span>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{const sp=bn.firstChild;if(sp){sp.style.transform='none';sp.style.opacity='1';}}));}
+  document.querySelectorAll('#idx a').forEach((a,i)=>a.classList.toggle('on',i===act));
+  const f=secs[0].getBoundingClientRect().top,l=secs[secs.length-1].getBoundingClientRect().bottom,p=Math.min(1,Math.max(0,(vh*.5-f)/(l-f)));const cp=$('#capP');if(cp)cp.style.width=(p*100)+'%';}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+/* closing title assembles letter by letter */
+(function(){const h=$('#endT'),t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>`<span style="display:inline-block;white-space:nowrap" aria-hidden="true">${[...w].map(c=>`<span class="ch" style="--dx:${((Math.random()-.5)*.5).toFixed(2)}em;--dy:${((Math.random()-.3)*.6).toFixed(2)}em;--dl:${(Math.random()*.5).toFixed(2)}s">${c}</span>`).join('')}</span>`).join(' ');
+  const end=$('#end');if(reduce||!('IntersectionObserver' in window)){end.classList.add('in');return;}new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){end.classList.add('in');o.disconnect();}}),{threshold:.3}).observe(end);})();
+document.querySelectorAll('.split-w').forEach(h=>{let i=0;const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return;}const w=document.createElement('span');w.className='w';const sp=document.createElement('span');sp.style.setProperty('--i',i++);sp.textContent=t;w.appendChild(sp);f.appendChild(w);});n.replaceWith(f);}else if(n.nodeName==='EM'){const w=document.createElement('span');w.className='w';const sp=document.createElement('span');sp.style.setProperty('--i',i++);n.replaceWith(w);sp.appendChild(n);w.appendChild(sp);}};[...h.childNodes].forEach(wrap);});
+(function(){const pk=$('#peek'),pi=$('#peekImg'),box=$('#rows2');let x=0,y=0,tx=0,ty=0,on=false;
+  box.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;const r=e.target.closest('.r2');if(r){const src='img/'+r.dataset.img+'.jpg';if(pi.getAttribute('src')!==src)pi.src=src;if(!on){on=true;x=tx;y=ty;pk.classList.add('on');}}});
+  box.addEventListener('mouseleave',()=>{on=false;pk.classList.remove('on');});
+  (function f(){x+=(tx-x)*.14;y+=(ty-y)*.14;pk.style.left=x+'px';pk.style.top=y+'px';requestAnimationFrame(f);})();
+  const c=document.querySelector('.cta-b');c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`;});c.addEventListener('mouseleave',()=>c.style.transform='');})();
+render();document.addEventListener('kubo:mode',render);
+if(location.hash&&location.hash.length>1&&!['#business','#privati'].includes(location.hash)){const el=document.querySelector(location.hash);el&&setTimeout(()=>el.scrollIntoView(),50);}
+</script>
+</body>
+</html>
