@@ -303,6 +303,7 @@ requestAnimationFrame(function(){K.classList.add('kl-on');requestAnimationFrame(
   </section>
 </main>
 <script src="kubo.js"></script>
+<script src="consent.js"></script>
 <script>
 (function(){const box=document.getElementById('prep'),inp=[...box.querySelectorAll('input')];let st={};try{st=JSON.parse(localStorage.getItem('kubo.prep')||'{}')}catch(e){}
   const upd=()=>{const n=inp.filter(i=>i.checked).length;document.getElementById('pbar').style.width=(n/inp.length*100)+'%';document.getElementById('ptxt').textContent=n===inp.length?'Tutto pronto: prenota la call':n+' di '+inp.length+' pronti';};

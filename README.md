@@ -13,9 +13,11 @@ Sito statico: HTML, CSS e JavaScript, senza build. La Home usa three.js (da CDN)
 | `metodo.html` | Il metodo |
 | `progetti.html` | Progetti |
 | `contatti.html` | Prenota la call (form con invio via mail) |
+| `privacy.html`, `cookie.html` | Informative |
 
 ## Struttura
 - `kubo.css`, `kubo.js` — stile, header/menu/footer e modalità Privati/Business condivisi
+- `consent.js` — banner cookie; carica Google Analytics (`G-E6EYXXT2HH`) solo dopo il consenso
 - `projects.js` — elenco progetti (pagina Progetti e "Progetti in evidenza" in Home)
 - `img/` — immagini per pagina (`st` studio, `sv` servizi, `me` metodo, `pr` progetti)
 - `models/`, `people/`, `tex/` — modelli 3D, persone e texture della scena

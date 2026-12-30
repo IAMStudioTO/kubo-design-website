@@ -230,6 +230,7 @@ requestAnimationFrame(function(){K.classList.add('kl-on');requestAnimationFrame(
   </section>
 </main>
 <script src="kubo.js"></script>
+<script src="consent.js"></script>
 <script>
 const O={
  casa:{what:['Soggiorno','Cucina','Camere','Bagno','Casa intera','Giardino','Terrazzo','Piscina'],
@@ -297,7 +298,7 @@ function draw(){const o=O[D.mode];if(D.mq==null)D.mq=o.mq[2];if(D.out==null)D.ou
    ${b?`<div class="field"><label for="phone">Telefono${opt}</label><input id="phone" type="tel" autocomplete="tel" value="${esc(D.phone)}"></div>`:''}</div>
    <div class="q"><span class="lbl">Per la prima call preferisci</span>${pills('how',HOW,0)}</div>
    <div class="q"><span class="lbl">Fascia oraria${opt}</span>${pills('slot',SLOT,0)}</div>
-   <label class="consent"><input type="checkbox" id="ok" ${D.ok?'checked':''}><span>Acconsento al trattamento dei dati per essere ricontattato, come da informativa privacy.</span></label>`;
+   <label class="consent"><input type="checkbox" id="ok" ${D.ok?'checked':''}><span>Acconsento al trattamento dei dati per essere ricontattato, come da <a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</span></label>`;
   if(step===5){const R=rows();
    f.classList.add('done');f.innerHTML=`<div><div class="k">ULTIMO PASSO</div><h2>Grazie, ${esc(D.name.split(' ')[0]||'')}. <em>Invia le tue risposte.</em></h2>
    <p class="sub">Abbiamo aperto la tua app di posta con le risposte già scritte e indirizzate a noi: controlla e premi <b>Invia</b>. Se non si è aperta, usa il pulsante qui sotto.</p></div>

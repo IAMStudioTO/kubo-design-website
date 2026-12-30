@@ -885,7 +885,6 @@ main{position:relative;z-index:2}
       <div class="headrow"><div><div class="eyebrow">Progetti</div><h2>Spazi diversi,<br><em>la stessa cura.</em></h2></div><p>Tre progetti presi a caso dal nostro archivio, ogni volta diversi. Passa sopra per vedere com’era, apri per il prima e dopo.</p></div>
       <div class="cases" id="featCases" aria-live="polite"></div>
       <div class="btnrow" style="margin-top:28px"><a class="btn" href="progetti.html" style="color:var(--sand);border-color:rgba(240,235,216,.4)">Vedi tutti i progetti →</a><button class="btn" id="featMore" type="button" style="color:var(--sand);border-color:rgba(240,235,216,.4)">Mostrane altri ↻</button></div>
-      <div class="quote"><blockquote>Ci ha ascoltati davvero. Il risultato è meglio di come lo immaginavamo, <em>e nei tempi promessi.</em></blockquote><cite id="featCite">Nome Cognome · cliente KUBO</cite></div>
     </div></div>
   </section>
 
@@ -912,7 +911,7 @@ main{position:relative;z-index:2}
         </div>
       </div>
       <nav class="flinks" aria-label="Pagine"><a href="studio.html">Lo studio</a><a href="servizi.html">Servizi</a><a href="metodo.html">Il metodo</a><a href="progetti.html">Progetti</a><a href="contatti.html">Contatti</a></nav>
-      <footer><span>© 2026 KUBO DESIGN | KOLRS Studio. Tutti i diritti riservati.</span><span><a href="https://kolrs.studio" target="_blank" rel="noopener">KUBO è un progetto di KOLRS Studio ↗</a></span><span><a href="#" data-mail="Richiesta dal sito KUBO">Scrivici ↗</a></span><span><a href="https://www.instagram.com/kubo.designstudio" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.linkedin.com/company/kubo-design-studio" target="_blank" rel="noopener">LinkedIn ↗</a></span></footer>
+      <footer><span>© 2026 KUBO DESIGN | KOLRS Studio. Tutti i diritti riservati. · <a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a> · <a href="#" data-cookie-prefs>Preferenze cookie</a></span><span><a href="https://kolrs.studio" target="_blank" rel="noopener">KUBO è un progetto di KOLRS Studio ↗</a></span><span><a href="#" data-mail="Richiesta dal sito KUBO">Scrivici ↗</a></span><span><a href="https://www.instagram.com/kubo.designstudio" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.linkedin.com/company/kubo-design-studio" target="_blank" rel="noopener">LinkedIn ↗</a></span></footer>
     </div></div>
   </section>
 </main>
@@ -2256,4 +2255,5 @@ function addr(){return String.fromCharCode.apply(null,u)+String.fromCharCode(64)
 window.kuboMail=function(subj,body){var q='?subject='+encodeURIComponent(subj||'Richiesta dal sito KUBO')+(body?'&body='+encodeURIComponent(body):'');location.href='mai'+'lto:'+addr()+q;};
 document.addEventListener('click',function(e){var a=e.target.closest('[data-mail]');if(!a)return;e.preventDefault();kuboMail(a.dataset.mail||'');});})();
 </script>
+<script src="consent.js"></script>
 </body></html>
