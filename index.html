@@ -901,8 +901,8 @@ main{position:relative;z-index:2}
         <div>
           <details open><summary>Quanto costa un progetto?</summary><p>I pacchetti hanno un prezzo fisso. I progetti completi si preventivano per fasi, con un costo definito per ognuna: nella prima call ricevi una stima chiara.</p></details>
           <details><summary>Che differenza c’è tra pacchetti e Signature?</summary><p>I pacchetti sono percorsi standard a prezzo fisso. Signature è un progetto totale su misura, con team dedicato e pezzi disegnati apposta, per sei clienti l’anno.</p></details>
-          <details><summary>Posso fare solo gli interni o solo il giardino?</summary><p>Sì. Il nostro punto di forza è progettarli insieme, ma ogni pacchetto si può richiedere da solo.</p></details>
-          <details><summary>Lavorate anche per aziende e fuori zona?</summary><p>Sì: uffici, negozi, ristoranti e hospitality. Le consulenze si fanno anche online, i sopralluoghi a Torino, in Piemonte e nel resto d’Italia.</p></details>
+          <details><summary>Posso fare solo gli interni o solo il giardino?</summary><p>Sì. Il nostro punto di forza è progettarli insieme, ma ogni pacchetto si può richiedere da solo. Scopri <a href="interior-design-torino.html">l’interior design per la casa a Torino</a> e la <a href="giardini-terrazzi-torino.html">progettazione di giardini e terrazzi</a>.</p></details>
+          <details><summary>Lavorate anche per aziende e fuori zona?</summary><p>Sì: <a href="uffici-negozi-ristoranti-torino.html">uffici, negozi, ristoranti</a> e hospitality. Le consulenze si fanno anche online, i sopralluoghi a Torino, in Piemonte e nel resto d’Italia.</p></details>
           <details><summary>Si può fare tutto online?</summary><p>Sì. Ci mandi foto e misure, ci sentiamo in videochiamata e ricevi render e disegni. Il sopralluogo si aggiunge quando serve.</p></details>
           <details><summary>Quante modifiche posso chiedere?</summary><p>Ogni pacchetto include i suoi giri di revisione, scritti prima di iniziare. L’obiettivo è uno: arrivare a «ci siamo».</p></details>
           <details><summary>Quanto tempo serve?</summary><p>Una stanza in 2–3 settimane, una casa intera in 4–8. Il cantiere dipende dai lavori: lo pianifichiamo insieme fin dalla prima call.</p></details>
@@ -2244,7 +2244,7 @@ setTime(.08,1);resize();tick();loadPeople();loadArredi();loadCars();loadBathers(
     <div class="sir"><div><b>Com’era</b>${a.was}</div><div><b>Cosa abbiamo cambiato</b>${a.did}</div><div><b>Servizio</b>${a.srv}</div></div><span class="go">Apri il prima e dopo →</span></a>
     <div class="side">${[b,c].map(p=>`<a class="case" href="progetti.html#p-${p.id}">${ph(p)}<h3>${ttl(p)}</h3><div class="meta">${p.s} · ${p.a} · ${p.srv}</div></a>`).join('')}</div>`;
   box.innerHTML=html;box.classList.remove('swap');void box.offsetWidth;box.classList.add('swap');
-  const ci=document.getElementById('featCite');if(ci)ci.textContent='Nome Cognome · '+a.t;};
+  };
  renderFeat();document.getElementById('featMore').addEventListener('click',renderFeat);})();
 </script>
 
