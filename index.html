@@ -189,7 +189,7 @@ p{margin:0}
 .sheet nav{display:flex;flex-direction:column}
 .sheet nav a{font-size:clamp(30px,5vw,56px);font-weight:300;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
 .sheet nav a:hover{font-family:var(--serif);font-style:italic;font-weight:600}
-.bar .cta{border:0;background:var(--sand);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap}
+.bar .cta{display:inline-flex;align-items:center;text-decoration:none;border:0;background:var(--sand);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:transparent}
 .prog i{display:block;height:2px;width:0;background:var(--sand)}
 .rail{position:fixed;z-index:4;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:grid;gap:2px;padding:10px 8px;border-radius:999px;background:rgba(13,19,33,.7);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -381,8 +381,8 @@ footer a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor
 @media (max-width:760px){
   .brand small{display:none}
   .seg button{padding:7px 11px;font-size:12px}
-  .bar .cta{padding:9px 12px;font-size:12px}
-  .menubtn span{display:none}.menubtn{padding:0;width:38px;height:38px;justify-content:center}
+  .bar .cta{display:none}
+  .menubtn{min-height:42px}
   .stage{align-items:flex-end;min-height:120vh}
   .stage .row{padding-bottom:9vh}
   .card{padding:22px}
@@ -477,7 +477,8 @@ main{position:relative;z-index:2}
   .solo .big p{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pin b::before,.cue i{animation:none}}
-@media (max-width:520px){.bar .cta{display:none}}
+@media (max-width:389px){.menubtn span{display:none}.menubtn{padding:0;width:42px;height:42px;justify-content:center}}
+@media (max-width:350px){.bar .in{gap:6px}.seg button{padding:7px}.menubtn{width:38px}}
 </style>
 
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -494,7 +495,7 @@ main{position:relative;z-index:2}
       <button id="mCasa" aria-pressed="true">Privati</button>
       <button id="mBiz" aria-pressed="false">Business</button>
     </div>
-    <div class="barR"><a class="cta" href="contatti.html" style="text-decoration:none;display:inline-flex;align-items:center">Prenota la call</a><button class="menubtn" id="menuOpen" aria-label="Apri il menu" aria-expanded="false"><i></i><span>Menu</span></button></div>
+    <div class="barR"><a class="cta" href="contatti.html">Prenota la call</a><button class="menubtn" id="menuOpen" aria-label="Apri il menu" aria-expanded="false"><i></i><span>Menu</span></button></div>
   </div>
   <div class="prog"><i id="progBar"></i></div>
 </header>
