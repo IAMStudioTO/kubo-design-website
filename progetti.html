@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>KUBO Progetti</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0D1321">
+<title>Progetti di interni e giardini, prima e dopo | KUBO</title>
+<meta name="description" content="Soggiorni, cucine, bagni, giardini con piscina, uffici e reception: guarda i concept di KUBO e confronta com’era e come diventa ogni spazio.">
+<link rel="canonical" href="https://kubodesign.studio/progetti.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="KUBO Design Studio">
+<meta property="og:title" content="Progetti di interni e giardini, prima e dopo | KUBO">
+<meta property="og:description" content="Soggiorni, cucine, bagni, giardini con piscina, uffici e reception: guarda i concept di KUBO e confronta com’era e come diventa ogni spazio.">
+<meta property="og:url" content="https://kubodesign.studio/progetti.html">
+<meta property="og:image" content="https://kubodesign.studio/img/og/progetti.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0D1321">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Inter:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="kubo.css">
@@ -285,7 +298,7 @@ const F=[['tutti','Tutti'],['casa','Privati'],['biz','Business'],['interni','Int
 let fil='tutti',view='grid';
 const match=(p,f)=>f==='tutti'||p.m===f||p.z===f;
 function card(p,i){const r=SH[i%SH.length];return `<button class="item" style="--r:${r}" data-id="${p.id}" aria-label="Apri ${p.t}: prima e dopo">
-  <div class="ph"><img src="img/${p.img}-dopo.jpg" alt="" loading="lazy"><img class="pre" src="img/${p.img}-prima.jpg" alt="" loading="lazy"><span class="hint">Prima</span></div>
+  <div class="ph"><img src="img/${p.img}-dopo.jpg" alt="${p.t}, dopo" loading="lazy"><img class="pre" src="img/${p.img}-prima.jpg" alt="${p.t}, prima" loading="lazy"><span class="hint">Prima</span></div>
   <span class="t">${p.t}</span><span class="m"><b>${p.s}</b> · ${p.a}</span></button>`;}
 function draw(){document.getElementById('fil').innerHTML=F.map(([k,t])=>`<button data-f="${k}" aria-pressed="${k===fil}">${t}<sup>${P.filter(p=>match(p,k)).length}</sup></button>`).join('');
   const L=P.filter(p=>match(p,fil));let html='',i=0,r=0;
