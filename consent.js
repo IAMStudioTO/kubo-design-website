@@ -1,6 +1,6 @@
 /* KUBO — consenso cookie. Google Analytics si carica SOLO dopo "Accetta". La scelta vale 6 mesi e si cambia da "Preferenze cookie". */
 (function(){
-  var GA='G-E6EYXXT2HH',KEY='kubo.consent',MESI6=1000*60*60*24*182,box=null,back=null;
+  var GA='G-E6EYXXT2HH',KEY='kubo.consent',MESI6=1000*60*60*24*182,box=null,back=null,EN=document.documentElement.lang==='en';
   function read(){try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&(c.v==='si'||c.v==='no')&&Date.now()-c.t<MESI6)return c.v;}catch(e){}return null;}
   function save(v){try{localStorage.setItem(KEY,JSON.stringify({v:v,t:Date.now()}));}catch(e){}}
   function start(){
@@ -20,8 +20,10 @@
   function choose(v){var on=!!window.gtag;save(v);close();if(v==='si')start();else{wipe();if(on)location.reload();}}
   function open(focus){
     if(box)return;
-    box=document.createElement('section');box.className='kc';box.setAttribute('role','region');box.setAttribute('aria-label','Preferenze cookie');
-    box.innerHTML='<button class="kc-x" type="button" data-v="no" aria-label="Chiudi e continua senza accettare">×</button>'+
+    box=document.createElement('section');box.className='kc';box.setAttribute('role','region');box.setAttribute('aria-label',EN?'Cookie preferences':'Preferenze cookie');
+    box.innerHTML=EN?'<button class="kc-x" type="button" data-v="no" aria-label="Close and continue without accepting">×</button>'+
+      '<p><b>Cookies</b><br>With your consent we use Google Analytics to see how the site is used. If you decline or close, only technical tools stay on. <a href="privacy.html">Privacy and cookies</a></p>'+
+      '<div><button type="button" data-v="no">Decline</button><button type="button" data-v="si">Accept</button></div>':'<button class="kc-x" type="button" data-v="no" aria-label="Chiudi e continua senza accettare">×</button>'+
       '<p><b>Cookie</b><br>Con il tuo consenso usiamo Google Analytics per capire come viene usato il sito. Se rifiuti o chiudi, restano solo gli strumenti tecnici. <a href="cookie.html">Cookie</a> · <a href="privacy.html">Privacy</a></p>'+
       '<div><button type="button" data-v="no">Rifiuta</button><button type="button" data-v="si">Accetta</button></div>';
     box.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b)choose(b.dataset.v);});

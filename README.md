@@ -14,6 +14,7 @@ Sito statico: HTML, CSS e JavaScript, senza build. La Home usa three.js (da CDN)
 | `progetti.html` | Progetti |
 | `contatti.html` | Prenota la call (form con invio via mail) |
 | `interior-design-torino.html`, `giardini-terrazzi-torino.html`, `uffici-negozi-ristoranti-torino.html` | Pagine per la ricerca locale |
+| `en/` | Versione inglese: home, tre pagine servizi, privacy (collegate con `hreflang`) |
 | `privacy.html`, `cookie.html` | Informative |
 
 ## Struttura
